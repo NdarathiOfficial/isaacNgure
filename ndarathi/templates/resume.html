@@ -131,7 +131,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
                 <!-- ====== LEFT COLUMN: PROFILE (Sticky on Desktop) ====== -->
-                <div class="lg:col-span-4 space-y-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+                <div class="lg:col-span-4 space-y-8 scroll-reveal opacity-0" style="animation-delay: 0.1s;">
 
                     <!-- Profile Card -->
                     <div class="glass-panel p-8 rounded-3xl sticky top-32">
@@ -176,19 +176,20 @@
                             </div>
                         </div>
 
-                        <!-- Download Button -->
-                         <a href="{% static 'assets/docs/Isaac_Ngure_Resume.docx' %}"
-                           download
+                        <!-- Open/Download Button FIX: Replaced 'download' with target="_blank" -->
+                         <a href="{% static 'assets/docs/Isaac_Ngure_Resume.pdf' %}"
+                           target="_blank"
+                           rel="noopener noreferrer"
                            class="block w-full py-4 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-bold text-center shadow-lg hover:shadow-primary-500/40 hover:scale-[1.02] transition-all relative overflow-hidden group">
                             <span class="relative z-10 flex items-center justify-center gap-2">
-                                Download CV <i class="fas fa-download group-hover:translate-y-1 transition-transform"></i>
+                                View / Download CV <i class="fas fa-external-link-alt group-hover:translate-y-[-2px] group-hover:translate-x-[2px] transition-transform"></i>
                             </span>
                             <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                         </a>
 
                     </div>
 
-                    <!-- Education Card (Mobile/Tablet only - hidden on desktop if too long, or stacked below) -->
+                    <!-- Education Card -->
                     <div class="glass-panel p-8 rounded-3xl">
                         <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
                             <i class="fas fa-graduation-cap text-primary-400"></i> Education
@@ -217,10 +218,10 @@
                 </div>
 
                 <!-- ====== RIGHT COLUMN: EXPERIENCE & SKILLS ====== -->
-                <div class="lg:col-span-8 space-y-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="lg:col-span-8 space-y-8">
 
                     <!-- Summary -->
-                    <div class="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden">
+                    <div class="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden scroll-reveal opacity-0" style="animation-delay: 0.2s;">
                         <div class="absolute -right-10 -top-10 text-9xl text-white/5 rotate-12">
                             <i class="fas fa-quote-right"></i>
                         </div>
@@ -231,7 +232,7 @@
                     </div>
 
                     <!-- Experience Timeline -->
-                    <div class="glass-panel p-8 md:p-10 rounded-3xl">
+                    <div class="glass-panel p-8 md:p-10 rounded-3xl scroll-reveal opacity-0" style="animation-delay: 0.3s;">
                         <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
                             <i class="fas fa-briefcase text-secondary-400"></i> Experience
                         </h2>
@@ -323,7 +324,7 @@
                     </div>
 
                     <!-- Skills Grid -->
-                    <div class="glass-panel p-8 md:p-10 rounded-3xl">
+                    <div class="glass-panel p-8 md:p-10 rounded-3xl scroll-reveal opacity-0" style="animation-delay: 0.4s;">
                         <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
                             <i class="fas fa-layer-group text-pink-400"></i> Technical Skills
                         </h2>
@@ -386,7 +387,7 @@
                     </div>
 
                     <!-- Strengths Section -->
-                    <div class="glass-panel p-8 rounded-3xl border-l-4 border-primary-500">
+                    <div class="glass-panel p-8 rounded-3xl border-l-4 border-primary-500 scroll-reveal opacity-0" style="animation-delay: 0.5s;">
                         <h3 class="text-lg font-bold text-white mb-2">Why Work With Me?</h3>
                         <p class="text-slate-300 italic">
                             "Fast learner with a passion for innovation and clean architecture. Strong communicator and problem solver with an eye for design and detail. Adaptable, collaborative, and committed to delivering efficient, creative, and future-ready solutions."
@@ -403,6 +404,11 @@
         <div class="max-w-7xl mx-auto px-6 text-center">
             <span class="text-xl font-bold text-white">Isaac<span class="text-primary-400">.dev</span></span>
             <p class="text-slate-500 text-sm mt-2">© 2026 Isaac Ngure. Crafted with ❤️.</p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="https://www.github.com/NdarathiOfficial" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-lg"></i></a>
+                <a href="https://www.linkedin.com/in/isaac-ndarathi-ngure" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-lg"></i></a>
+                <a href="https://x.com/ndaraofficial" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-twitter text-lg"></i></a>
+            </div>
         </div>
     </footer>
 
@@ -412,16 +418,37 @@
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
 
+            // Navbar scroll styling
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) navbar.classList.add('shadow-lg');
                 else navbar.classList.remove('shadow-lg');
             });
 
+            // Mobile menu toggle
             if (mobileBtn && mobileMenu) {
                 mobileBtn.addEventListener('click', () => {
                     mobileMenu.classList.toggle('hidden');
                 });
             }
+
+            // Scroll reveal animation observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
         });
     </script>
 </body>
